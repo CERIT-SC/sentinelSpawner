@@ -1,0 +1,12 @@
+hub:
+  image:
+    pullPolicy: Always
+    name: "mhalamk/jupyterhub-sentinel-spawner"  # Use your custom image with SentinelSpawner
+    tag: "1.0.0"
+  config:
+    JupyterHub:
+      spawner_class: "sentinel_spawner.SentinelSpawner"  # Tell JupyterHub to use SentinelSpawner as the spawner
+  extraEnv:
+    SUPPORT_EMAIL: ""  # Configure support email for shown in the error messages for users
+    AI_MODEL_ENDPOINT: ""  # Configure AI model endpoint URL
+    PROMETHEUS_ADDRESS: ""  # Configure Prometheus server address

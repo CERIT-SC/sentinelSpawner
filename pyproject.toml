@@ -1,0 +1,22 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "sentinel-spawner"
+version = "1.0.0"
+description = "Enhanced version of JupyterHub's KubeSpawner with better handling of (Kubernetes) errors occuring during spawn."
+readme = "README.md"
+requires-python = ">=3.8"
+
+[project.urls]
+Homepage = "https://github.com/CERIT-SC/sentinelSpawner"
+
+[tool.hatch.build]
+# include is required since the project name doesn't match the folder name
+include = ["sentinel_spawner"]
+
+[tool.hatch.build.targets.wheel]
+# packages is required when building wheels since the project name doesn't match
+# the folder name.
+packages = ["sentinel_spawner"]
